@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff4d9">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Solis Isle</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="src/config.js"></script>
+  <script defer src="src/engine/world.js"></script>
+  <script defer src="src/engine/entities.js"></script>
+  <script defer src="src/engine/garden.js"></script>
+  <script defer src="src/engine/simulation.js"></script>
+  <script defer src="src/engine/save.js"></script>
+  <script defer src="src/engine/input.js"></script>
+  <script defer src="src/engine/gameLoop.js"></script>
+  <script defer src="src/render/sprites.js"></script>
+  <script defer src="src/render/atmosphere.js"></script>
+  <script defer src="src/render/particles.js"></script>
+  <script defer src="src/render/crops.js"></script>
+  <script defer src="src/render/renderer.js"></script>
+  <script defer src="src/render/audio.js"></script>
+  <script defer src="src/render/hud.js"></script>
+  <script defer src="src/render/journal.js"></script>
+  <script defer src="src/main.js"></script>
+</head>
+<body>
+  <canvas id="world" aria-label="Solis Isle floating garden"></canvas>
+  <main id="title" class="paper">
+    <canvas id="crest" aria-hidden="true"></canvas>
+    <h1>Solis Isle</h1>
+    <div class="flourish" aria-hidden="true">✦</div>
+    <button id="play" class="primary"><canvas data-icon="play"></canvas><span>Play</span></button>
+    <button class="guide" data-menu><canvas data-icon="book"></canvas>How to play</button>
+  </main>
+  <div id="hud">
+    <section id="tier" class="paper" aria-label="Sanctuary progress">
+      <canvas data-icon="tree"></canvas>
+      <div><strong id="tier-name"></strong><div class="meter"><div id="progress"></div></div>
+        <div class="score">Harmony <b id="harmony"></b></div>
+      </div>
+    </section>
+    <section id="resources" aria-label="Resources"></section>
+    <button id="orders" class="paper" aria-label="Island journal and achievements (J)">
+      <span><canvas data-icon="book"></canvas>Island journal <kbd>J</kbd></span>
+      <strong id="task"></strong>
+      <span id="goods"></span>
+    </button>
+    <div id="zoom">
+      <button data-zoom="1.18" aria-label="Zoom in" title="Zoom in (+)">+</button>
+      <button id="center" title="Center island" aria-label="Center island"><canvas data-icon="center"></canvas></button>
+      <button data-zoom="0.84746" aria-label="Zoom out" title="Zoom out (-)">−</button>
+    </div>
+    <div id="bottom">
+      <div id="hint"></div>
+      <nav id="toolbar" class="paper" aria-label="Island tools">
+        <div id="modes">
+          <button id="farm"><canvas data-icon="seeds"></canvas>Farm</button>
+          <button id="build"><canvas data-icon="remove"></canvas>Build</button>
+        </div>
+        <div id="dock"></div>
+      </nav>
+    </div>
+    <div id="tooltip" role="tooltip"></div>
+  </div>
+  <div id="actions">
+    <button id="time" title="Cycle time (T)"><canvas id="dial"></canvas><span id="phase-name"></span></button>
+    <button id="mute" title="Toggle sound (M)" aria-label="Mute sound"><canvas data-icon="sound"></canvas></button>
+    <button id="menu" data-menu title="Game menu (Esc)" aria-label="Game menu"><canvas data-icon="menu"></canvas></button>
+  </div>
+  <div id="toast" role="status"></div>
+  <dialog id="journal" class="paper">
+    <button id="leave" aria-label="Close journal">×</button>
+    <h2>Island journal</h2>
+    <section id="shipment"></section>
+    <div id="milestone"></div>
+    <h3>Achievements <span id="earned"></span></h3>
+    <div id="medals"></div>
+    <p>Each achievement adds 3 permanent Harmony.</p>
+  </dialog>
+  <dialog id="guide" class="paper">
+    <button id="close" aria-label="Close">×</button>
+    <h2>Island guide</h2>
+    <p>Plant on grass, click again to water, then harvest sparkling crops. Ponds water nearby plots and flower arches double yields. Ship orders in your journal, upgrade buildings and visit the ancient tree to expand.</p>
+    <dl>
+      <dt>Walk</dt><dd>WASD · Arrows · Click</dd>
+      <dt>Gather or upgrade</dt><dd>Click</dd>
+      <dt>Plant crops</dt><dd>7 – 9 · Choose grass</dd>
+      <dt>Orders and badges</dt><dd>J</dd>
+      <dt>Build</dt><dd>1 – 6 · Choose a tile</dd>
+      <dt>Remove and refund</dt><dd>X · Choose a building</dd>
+      <dt>Pet your capybara</dt><dd>Space</dd>
+      <dt>Pan / Zoom</dt><dd>Drag / Scroll · + −</dd>
+      <dt>Time / Sound</dt><dd>T / M</dd>
+      <dt>Cancel / Menu</dt><dd>Esc</dd>
+    </dl>
+    <button class="primary" id="resume">Back</button>
+    <button id="reset">Reset save (R)</button>
+    <div id="confirm" hidden>
+      <p>Erase this island and start again?</p>
+      <button id="erase">Erase save</button><button id="cancel">Keep island</button>
+    </div>
+  </dialog>
+  <noscript>Enable JavaScript to play Solis Isle.</noscript>
+</body>
+</html>
