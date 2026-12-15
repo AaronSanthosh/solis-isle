@@ -6,9 +6,9 @@
 
 Grow a floating garden with a capybara at your side. Ship your first turnips to the cloud café, build a greenhouse beside the falls, and light the island with lanterns at twilight.
 
-</div>
+<img src="media/solis-isle.avif" alt="Solis Isle gameplay trailer" width="800" />
 
-https://github.com/user-attachments/assets/b74896ce-61aa-4ada-ae67-0605f8de1d64
+</div>
 
 ## Play offline
 
