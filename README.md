@@ -10,11 +10,13 @@ Grow a floating garden with a capybara at your side. Ship your first turnips to 
 
 </div>
 
-## Play offline
+## Play
 
-Open `index.html` in a desktop browser and choose **Play**. Keep the folder together. The game draws its scenery and synthesizes its music locally. Sound starts with your first interaction.
+Open `index.html` in a desktop browser and choose **Play**. No install or build step needed. Keep the folder together: the game draws its scenery and synthesizes its music locally, and sound starts with your first interaction.
 
-Your island saves automatically when browser storage is available. Moving the folder, changing browsers, or switching to a hosted copy can start a separate island.
+Your island saves automatically in browser storage. Moving the folder, changing browsers, or switching to a hosted copy starts a separate island.
+
+## Controls
 
 | Action | Control |
 | --- | --- |
@@ -24,7 +26,7 @@ Your island saves automatically when browser storage is available. Moving the fo
 | Water or harvest | Click a planted plot |
 | Ship orders and see achievements | J or Island journal |
 | Select a structure and place it | 1–6 or the dock, then click open ground |
-| Demolish for a refund | X then click a building |
+| Demolish for a refund | X, then click a building |
 | Pet the capybara | Space |
 | Pan and zoom | Drag, scroll or + / − |
 | Preview the next time of day | T |
@@ -38,18 +40,42 @@ Your island saves automatically when browser storage is available. Moving the fo
 2. After 20 seconds of play, click the sparkling crops. Open the journal with **J** and choose **Ship order**.
 3. Press **5** and place a flower arch for 14 Harmony. Press **Escape** to put the tool away, then click the ancient tree to expand into Terraced Grove.
 
-The journal lists expansion costs and tracks nine achievements, each worth 3 permanent Harmony. Ponds automatically water nearby crops. A flower arch doubles the harvest within 2.5 tiles. Harvesting also returns your Bio-Seeds plus one extra.
+## The island
 
-Terraced Grove unlocks corn. Windspire Haven adds pumpkins and the airship. Complete six deliveries and reach 210 Harmony to restore the Grand Sky Sanctuary, then keep trading and building. Existing islands retain their tier and start with the corresponding number of orders completed.
+| Tier | What it adds |
+| --- | --- |
+| Terraced Grove | Corn |
+| Windspire Haven | Pumpkins and the airship |
+| Grand Sky Sanctuary | Restored after six deliveries and 210 Harmony |
 
-Collect from sunflowers, wind ribbons, the spring and sky-berry bushes. Keep a greenhouse or berry bush near a pond for faster growth. Each building supports two upgrades. Demolishing returns half the materials spent, rounded down.
+After the Sanctuary, keep trading and building. Existing islands keep their tier and start with the matching number of orders completed.
 
-## Publish
+## Tips
 
-Push the files with `index.html` at the repository root. In GitHub, open **Settings → Pages**, choose **Deploy from a branch**, select the published branch and **/ (root)**, then save. No package installation or build step is required.
+- The journal lists expansion costs and tracks nine achievements, each worth 3 permanent Harmony.
+- Ponds automatically water nearby crops.
+- A flower arch doubles the harvest within 2.5 tiles.
+- Harvesting returns your Bio-Seeds plus one extra.
+- Collect from sunflowers, wind ribbons, the spring and sky-berry bushes.
+- A greenhouse or berry bush near a pond grows faster.
+- Each building supports two upgrades. Demolishing returns half the materials spent, rounded down.
 
-## Code
+## Stack
 
-Classic deferred scripts share the `window.SolisIsle` namespace. Game definitions live in `src/config.js`, gameplay and persistence in `src/engine/`, and Canvas and Web Audio in `src/render/`. The entry point is `src/main.js`.
+Plain HTML, CSS and JavaScript. Canvas for the scenery, Web Audio for the music. Classic deferred scripts share the `window.SolisIsle` namespace.
 
-Released under the MIT license. See `LICENSE`.
+## Project layout
+
+```
+index.html            page and script order
+style.css             menus, HUD and journal styles
+src/main.js           entry point
+src/config.js         game definitions
+src/engine/           gameplay, input and saving
+src/render/           Canvas drawing and Web Audio
+media/                trailer and cover image
+```
+
+## License
+
+[MIT](LICENSE)
