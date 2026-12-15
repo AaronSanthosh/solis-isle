@@ -1,10 +1,14 @@
+<div align="center">
+
 # Solis Isle
+
+**A cozy floating-island garden, right in your browser.**
 
 Grow a floating garden with a capybara at your side. Ship your first turnips to the cloud café, build a greenhouse beside the falls, and light the island with lanterns at twilight.
 
-[![Solis Isle gameplay trailer — a floating garden at sunrise](media/solis-isle.jpg)](media/solis-isle.mp4)
+</div>
 
-[Watch the gameplay trailer](media/solis-isle.mp4) · 29 seconds · 720p · Silent
+https://github.com/user-attachments/assets/b74896ce-61aa-4ada-ae67-0605f8de1d64
 
 ## Play offline
 
